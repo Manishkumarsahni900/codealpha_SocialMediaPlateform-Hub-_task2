@@ -1,0 +1,45 @@
+body{
+    background-color: rgb(244, 242, 239);
+}
+h2{
+    color: black;
+}
+.container{
+    border-radius: 10px;
+    border: 1px solid #282727;
+    margin-top: 150px;
+    height: 250px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input{
+    margin: 10px 0;
+    padding: 10px;
+    width: 250px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button{
+    margin: 10px 0;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    width: 250px;
+    font-size: 16px;
+}

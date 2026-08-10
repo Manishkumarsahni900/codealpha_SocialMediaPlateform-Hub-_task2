@@ -1,0 +1,70 @@
+
+<link rel="stylesheet" href="/css/profile.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<%- include("partials/navbar") %>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <div class="profile-image-name">
+            <img src="<%= user.profilePic %>" alt="Profile">
+            <h2><%= user.name %></h2>
+        </div>
+        
+        <div class="stats">
+            <div>
+                <h3><%= posts.length %></h3>
+                <p>Posts</p>
+            </div>
+            <a href="/profile/<%= user._id %>/followers">
+                <div>
+                    <h3><%= user.followers.length %></h3>
+                    <p>Followers</p>
+                </div>
+            </a>
+            <a href="/profile/<%= user._id %>/following">
+                <div>
+                    <h3><%= user.following.length %></h3>
+                    <p>Following</p>
+                </div>
+            </a>
+        </div>
+
+        <% if(!isOwnProfile){ %>
+
+            <form action="/follow/<%= user._id %>" method="POST">
+
+                <button type="submit">
+
+                    <% if(isFollowing){ %>
+                        Unfollow
+                    <% } else { %>
+                        Follow
+                    <% } %>
+                </button>
+            </form>
+        <% } %>
+    </div>
+    <hr>
+    <h2>My Posts</h2>
+    <% if(posts.length === 0){ %>
+        <p>No Posts Yet.</p>
+    <% } else { %>
+
+        <% posts.forEach(post => { %>
+            <div class="post">
+                <p><%= post.content %></p>
+                <% if(post.image){ %>
+                    <img src="<%= post.image %>" alt="Post">
+                <% } %>
+                <small>
+                    <%= post.createdAt.toDateString() %>
+                </small>
+            </div>
+        <% }) %>
+    <% } %>
+</div>
+
+<%- include("partials/footer") %>

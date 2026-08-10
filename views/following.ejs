@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="/css/navbar.css">
+<link rel="stylesheet" href="/css/followers.css">
+
+<%- include("partials/navbar") %>
+
+<div class="container">
+
+    <h2><%= user.name %>'s Following</h2>
+
+    <% if(following.length === 0){ %>
+
+        <p>Not following anyone yet.</p>
+
+    <% } else { %>
+
+        <% following.forEach(person => { %>
+
+            <div class="user-card">
+
+                <img src="<%= person.profilePic %>" alt="Profile">
+
+                <div>
+                    <h3><%= person.name %></h3>
+                    <p><%= person.bio %></p>
+                </div>
+
+                <a href="/profile/<%= person._id %>">
+                    View Profile
+                </a>
+
+            </div>
+
+        <% }) %>
+
+    <% } %>
+
+</div>
+
+<%- include("partials/footer") %>

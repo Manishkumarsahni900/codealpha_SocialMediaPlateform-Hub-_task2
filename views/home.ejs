@@ -1,0 +1,64 @@
+<link rel="stylesheet" href="/css/navbar.css">
+<link rel="stylesheet" href="/css/home.css">
+
+<%- include("partials/navbar") %>
+
+
+<div class="container">
+    <h1>Welcome to SocialHub</h1>
+    <p>Connect with people and share your thoughts.</p>
+    <hr>
+
+    <h2>Recent Posts</h2>
+    <% if(posts.length === 0){ %>
+        <p>No posts available.</p>
+    <% } else { %>
+
+        <% posts.forEach(post => { %>
+            <div class="post">
+                <h3>
+                    <%= post.author.name %>
+                </h3>
+
+                <p>
+                    <%= post.content %>
+                </p>
+
+                <% if(post.image){ %>
+
+                    <img src="<%= post.image %>" width="300">
+                <% } %>
+
+                <small>
+                    <%= post.createdAt.toDateString() %>
+                </small>
+                <br><br>
+                <div class="like-comment">
+                    <form action="/posts/<%= post._id %>/like" method="POST" class="form-like">
+                        <button type="submit">
+                            ❤️  (<%= post.likes.length %>)
+                        </button>
+                    </form>
+                    <form action="/posts/<%= post._id %>/comment" method="POST" class="form-comment">
+                        <input
+                            type="text"
+                            name="text"
+                            placeholder="Write a comment..."
+                            required>
+                        <button type="submit" class="comment-btn">
+                            Comment
+                        </button>
+                    </form>
+                </div>
+                <% post.comments.forEach(comment => { %>
+                    <div class="comment">
+                        <strong><%= comment.user.name %></strong>
+                        <p><%= comment.text %></p>
+                    </div>
+                <% }) %>
+            </div>
+        <% }) %>
+
+    <% } %>
+</div>
+<%- include("partials/footer") %>

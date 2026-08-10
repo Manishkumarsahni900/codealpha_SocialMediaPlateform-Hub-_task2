@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="/css/createPost.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<%- include("partials/navbar") %>
+<div class="container">
+
+    <h2>Create Post</h2>
+    <form action="/create-post" method="POST">
+
+        <textarea 
+        name="content" 
+        placeholder="Write something..."
+        required></textarea>
+        <input 
+        type="text" 
+        name="image"
+        placeholder="Image URL (optional)">
+        <button type="submit">
+            Post
+        </button>
+    </form>
+</div>
+<%- include("partials/footer") %>
